@@ -18,7 +18,8 @@ class ArticleList extends StatelessWidget {
               Navigator.pushNamed(context, '/details', arguments: article),
           leading: ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: SizedBox(
+            child: Container(
+              color: Colors.grey[400],
               width: MediaQuery.widthOf(context) * .15,
               height: MediaQuery.widthOf(context) * .15,
               child: article.urlToImage.isNotEmpty
@@ -30,17 +31,6 @@ class ArticleList extends StatelessWidget {
                         color: Colors.grey[300],
                         child: const Icon(Icons.broken_image),
                       ),
-                      // Handles the "loading" phase
-                      loadingBuilder: (context, child, loadingProgress) {
-                        if (loadingProgress == null) return child;
-                        return Center(
-                          child: SizedBox(
-                            width: 10,
-                            height: 10,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                        );
-                      },
                     )
                   : Container(
                       color: Colors.grey[300],
